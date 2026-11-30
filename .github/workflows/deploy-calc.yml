@@ -26,11 +26,14 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install and build calc package
-        working-directory: calc
+      - name: Install root and calc dependencies
         run: |
-          npm install
-          npm run build
+          npm install --ignore-scripts
+          npm --prefix calc install
+
+      - name: Build calc package
+        working-directory: calc
+        run: npm run build
 
       - name: Stage browser files
         run: |
