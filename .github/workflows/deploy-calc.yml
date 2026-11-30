@@ -1,4 +1,4 @@
-name: Build and Deploy Damage Calc
+name: Build and Deploy Calc
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repo
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -27,16 +27,45 @@ jobs:
           node-version: "20"
           cache: "npm"
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install @smogon/calc
+        run: npm install @smogon/calc
 
-      - name: Build
-        run: npm run build
+      - name: Stage browser files
+        run: |
+          mkdir -p site
+          cp node_modules/@smogon/calc/data/production.min.js site/calc-data.min.js
+          cp node_modules/@smogon/calc/production.min.js site/calc.min.js
+          cat << 'EOF' > site/index.html
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Pet Mods Calc (@smogon/calc)</title>
+            <script src="./calc-data.min.js"></script>
+            <script src="./calc.min.js"></script>
+          </head>
+          <body style="font-family:monospace;background:#14181d;color:#e2e8f0;padding:18px;">
+            <h2>@smogon/calc Browser Ready</h2>
+            <pre id="out"></pre>
+            <script>
+              const gen = calc.Generations.get(9);
+              const res = calc.calculate(
+                gen,
+                new calc.Pokemon(gen, 'Charizard', { evs: { spa: 252, spe: 252 }, nature: 'Timid' }),
+                new calc.Pokemon(gen, 'Blastoise', { evs: { hp: 252, spd: 252 }, nature: 'Calm' }),
+                new calc.Move(gen, 'Flamethrower')
+              );
+              document.getElementById('out').textContent = res.desc();
+            </script>
+          </body>
+          </html>
+          EOF
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./dist"
+          path: "./site"
 
   deploy:
     environment:
