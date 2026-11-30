@@ -35,18 +35,18 @@ jobs:
         working-directory: calc
         run: npm run build
 
-      - name: Stage full UI and calc assets
+      - name: Stage full UI into dist
         run: |
-          rm -rf site
-          cp -r src site
-          mkdir -p site/calc-dist
-          cp calc/dist/data/production.min.js site/calc-dist/calc-data.min.js
-          cp calc/dist/production.min.js site/calc-dist/calc.min.js
+          rm -rf dist
+          cp -r src dist
+          mkdir -p dist/calc-dist
+          cp calc/dist/data/production.min.js dist/calc-dist/calc-data.min.js
+          cp calc/dist/production.min.js dist/calc-dist/calc.min.js
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./site"
+          path: "./dist"
 
   deploy:
     environment:
