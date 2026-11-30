@@ -32,9 +32,10 @@ jobs:
 
       - name: Stage browser files
         run: |
+          ls -la node_modules/@smogon/calc/dist node_modules/@smogon/calc/dist/data
           mkdir -p site
-          cp node_modules/@smogon/calc/data/production.min.js site/calc-data.min.js
-          cp node_modules/@smogon/calc/production.min.js site/calc.min.js
+          cp node_modules/@smogon/calc/dist/data/production.min.js site/calc-data.min.js
+          cp node_modules/@smogon/calc/dist/production.min.js site/calc.min.js
           cat << 'EOF' > site/index.html
           <!DOCTYPE html>
           <html lang="en">
