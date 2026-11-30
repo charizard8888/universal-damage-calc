@@ -35,37 +35,13 @@ jobs:
         working-directory: calc
         run: npm run build
 
-      - name: Stage browser files
+      - name: Stage full UI and calc assets
         run: |
-          mkdir -p site
-          cp calc/dist/data/production.min.js site/calc-data.min.js
-          cp calc/dist/production.min.js site/calc.min.js
-          cat << 'EOF' > site/index.html
-          <!DOCTYPE html>
-          <html lang="en">
-          <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Pet Mods Calc (@smogon/calc)</title>
-            <script src="./calc-data.min.js"></script>
-            <script src="./calc.min.js"></script>
-          </head>
-          <body style="font-family:monospace;background:#14181d;color:#e2e8f0;padding:18px;">
-            <h2>@smogon/calc Browser Ready</h2>
-            <pre id="out"></pre>
-            <script>
-              const gen = calc.Generations.get(9);
-              const res = calc.calculate(
-                gen,
-                new calc.Pokemon(gen, 'Charizard', { evs: { spa: 252, spe: 252 }, nature: 'Timid' }),
-                new calc.Pokemon(gen, 'Blastoise', { evs: { hp: 252, spd: 252 }, nature: 'Calm' }),
-                new calc.Move(gen, 'Flamethrower')
-              );
-              document.getElementById('out').textContent = res.desc();
-            </script>
-          </body>
-          </html>
-          EOF
+          rm -rf site
+          cp -r src site
+          mkdir -p site/calc-dist
+          cp calc/dist/data/production.min.js site/calc-dist/calc-data.min.js
+          cp calc/dist/production.min.js site/calc-dist/calc.min.js
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
