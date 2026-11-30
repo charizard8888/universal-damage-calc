@@ -26,16 +26,19 @@ jobs:
         with:
           node-version: "20"
           cache: "npm"
+          cache-dependency-path: calc/package-lock.json
 
-      - name: Install @smogon/calc
-        run: npm install @smogon/calc
+      - name: Install and build calc package
+        working-directory: calc
+        run: |
+          npm ci
+          npm run build
 
       - name: Stage browser files
         run: |
-          ls -la node_modules/@smogon/calc/dist node_modules/@smogon/calc/dist/data
           mkdir -p site
-          cp node_modules/@smogon/calc/dist/data/production.min.js site/calc-data.min.js
-          cp node_modules/@smogon/calc/dist/production.min.js site/calc.min.js
+          cp calc/dist/data/production.min.js site/calc-data.min.js
+          cp calc/dist/production.min.js site/calc.min.js
           cat << 'EOF' > site/index.html
           <!DOCTYPE html>
           <html lang="en">
@@ -78,3 +81,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+```[cite: 1]
