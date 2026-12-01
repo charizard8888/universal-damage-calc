@@ -10060,7 +10060,7 @@ const SV_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
     abilities: {0: 'Gooey'},
   },
     // Deltamon Data Starts
-  'Rudinn (Deltamon)': {
+  Rudinn: {
     types: ['Rock'],
     bs: {hp: 60, at: 80, df: 75, sa: 25, sd: 70, sp: 60},
     weightkg: 79.7,
