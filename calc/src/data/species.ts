@@ -10474,7 +10474,7 @@ const ZA_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
   types: ['Rock'],
   bs: {hp: 60, at: 80, df: 75, sa: 25, sd: 70, sp: 60},
   weightkg: 79.7,
-  abilities: {0: 'Sturdy', 1: 'Truant', 'H': 'Magic Bounce'},
+  abilities: {0: 'Sturdy'},
 },
 };
 
