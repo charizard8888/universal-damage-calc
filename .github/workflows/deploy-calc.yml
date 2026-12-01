@@ -1,60 +1,33 @@
-name: Build and Deploy Calc
-
+name: Build and Deploy
 on:
   push:
-    branches: ["master"]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
+    branches:
+      - master
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install root and calc dependencies
-        run: |
-          npm install --ignore-scripts
-          npm --prefix calc install
-
-      - name: Build calc package
-        working-directory: calc
-        run: npm run build
-
-      - name: Stage full UI into dist
-        run: |
-          rm -rf dist
-          cp -r src dist
-          mkdir -p dist/calc-dist
-          cp calc/dist/data/production.min.js dist/calc-dist/calc-data.min.js
-          cp calc/dist/production.min.js dist/calc-dist/calc.min.js
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "./dist"
-
-  deploy:
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
+
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 18
+    - name: Install and Build
+      run: |
+        npm install
+        node build
+    - name: Upload artifact for GitHub Pages
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: 'dist'
+    - uses: actions/configure-pages@v5
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
