@@ -10463,12 +10463,19 @@ const ZA_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
   },
   'Zygarde-Mega': {
     types: ['Dragon', 'Ground'],
-    bs: {hp: 216, at: 70, df: 91, sa: 216, sd: 85, sp: 20},
+    bs: {hp: 216, at: 70, df: 91, sa: 216, sd: 85, sp: 100},
     weightkg: 610,
     gender: 'N',
     abilities: {0: 'Aura Break'},
     baseSpecies: 'Zygarde',
   },
+  // Deltamon Data Starts
+  'Rudinn (Deltamon)': {
+  types: ['Rock'],
+  bs: {hp: 60, at: 80, df: 75, sa: 25, sd: 70, sp: 60},
+  weightkg: 79.7,
+  abilities: {0: 'Sturdy', 1: 'Truant', 'H': 'Magic Bounce'},
+},
 };
 
 const SV: {[name: string]: SpeciesData} = extend(true, {}, SS, PLA_PATCH, SV_PATCH, ZA_PATCH);
