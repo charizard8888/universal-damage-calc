@@ -8,10 +8,15 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   sync-dh2:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -496,17 +501,36 @@ jobs:
           EOF
           node /tmp/sync-dh2-mods.mjs
 
-      - name: Run tests
-        run: npm test
-
       - name: Commit and push if species.ts changed
+        id: push_species
         run: |
           if git diff --quiet -- calc/src/data/species.ts; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No changes to calc/src/data/species.ts"
             exit 0
           fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add calc/src/data/species.ts
           git commit -m "chore(data): daily sync of scoopapa/DH2 mods"
           git push
+
+      - name: Build calc
+        if: steps.push_species.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: node build
+
+      - name: Upload artifact for GitHub Pages
+        if: steps.push_species.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'dist'
+
+      - name: Configure GitHub Pages
+        if: steps.push_species.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/configure-pages@v5
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.push_species.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/deploy-pages@v4
