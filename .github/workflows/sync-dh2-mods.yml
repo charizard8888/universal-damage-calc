@@ -1,9 +1,9 @@
-name: Daily Sync DH2 Mods into species.ts
+name: Weekly Sync DH2 Mods into species.ts
 
 on:
   schedule:
-    # Runs daily at 00:00 UTC
-    - cron: '0 0 * * *'
+    # Runs weekly every Sunday at 00:00 UTC
+    - cron: '0 0 * * 0'
   workflow_dispatch:
 
 permissions:
@@ -513,7 +513,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add calc/src/data/species.ts
-          git commit -m "chore(data): daily sync of scoopapa/DH2 mods"
+          git commit -m "chore(data): weekly sync of scoopapa/DH2 mods"
           git push
 
       - name: Build calc
