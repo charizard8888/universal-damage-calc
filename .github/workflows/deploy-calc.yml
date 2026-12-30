@@ -2,7 +2,7 @@ name: Build and Deploy
 on:
   schedule:
     # Runs weekly every Sunday at 00:00 UTC
-    - cron: '20 0 1 * *'
+    - cron: '35 0 1 * *'
   push:
     branches:
       - master
