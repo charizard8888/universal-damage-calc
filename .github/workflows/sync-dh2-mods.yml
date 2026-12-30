@@ -3,7 +3,7 @@ name: Weekly Sync DH2 Mods into species.ts
 on:
   schedule:
     # Runs weekly every Sunday at 00:00 UTC
-    - cron: '0 0 * * 0'
+    - cron: '20 0 1 * *'
   workflow_dispatch:
 
 permissions:
