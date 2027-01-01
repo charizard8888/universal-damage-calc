@@ -152844,28 +152844,12 @@ const SV_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
     gender: 'F',
     abilities: {0: 'Parental Bond'},
   },
-  'floette megarevolution': {
-    types: ['Fairy'],
-    bs: {hp: 54, at: 45, df: 47, sa: 75, sd: 98, sp: 52},
-    weightkg: 0.9,
-    gender: 'F',
-    abilities: {0: 'Flower Veil'},
-  },
-  'floetteeternal megarevolution': {
-    types: ['Fairy'],
-    bs: {hp: 74, at: 65, df: 67, sa: 125, sd: 128, sp: 92},
-    weightkg: 0.9,
-    gender: 'F',
-    abilities: {0: 'Flower Veil'},
-    baseSpecies: 'Floette',
-  },
-  'Floette-Ange megarevolution': {
+  'Angette megarevolution': {
     types: ['Fairy', 'Dark'],
     bs: {hp: 74, at: 85, df: 94, sa: 135, sd: 138, sp: 28},
     weightkg: 100.8,
     gender: 'F',
     abilities: {0: 'Fairy Aura'},
-    baseSpecies: 'Floette',
   },
   'glimmora megarevolution': {
     types: ['Rock', 'Poison'],
@@ -196554,7 +196538,7 @@ const SV_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
     gender: 'M',
     abilities: {0: 'Run Away'},
   },
-  'Smolder ponymonshowdown': {
+  'Smolder-MLP ponymonshowdown': {
     types: ['Dragon', 'Fire'],
     bs: {hp: 63, at: 104, df: 73, sa: 104, sd: 64, sp: 92},
     weightkg: 25,
@@ -196576,7 +196560,7 @@ const SV_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
     abilities: {0: 'Storm Drain'},
     baseSpecies: 'Silverstream',
   },
-  'Ocellus ponymonshowdown': {
+  'Ocellus-MLP ponymonshowdown': {
     types: ['Bug', 'Fairy'],
     bs: {hp: 68, at: 59, df: 71, sa: 102, sd: 102, sp: 98},
     weightkg: 25,
